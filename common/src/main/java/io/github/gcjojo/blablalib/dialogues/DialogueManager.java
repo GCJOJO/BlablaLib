@@ -85,12 +85,11 @@ public class DialogueManager {
 
     public static void playerDialogueAdvanced(ServerPlayer player, int newActionIndex) {
         DialogueManager.getPlayerStatus(player).ifPresent(status -> {
-            int oldActionIndex = status.getActionIndex();
 
             List<DialogueAction> actions = status.getCurrentDialogue().getDialogueActions();
-            for(int i = oldActionIndex; i <= newActionIndex; i++) {
-                DialogueAction action = actions.get(i);
-                action.actionCompleted(player);
+            for(int i = status.getLastCompletedIndex(); i <= newActionIndex; i++) {
+                status.setLastCompletedIndex(i);
+                actions.get(i).actionCompleted(player);
             }
 
             status.setActionIndex(newActionIndex);
@@ -119,6 +118,7 @@ public class DialogueManager {
         dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "sound"),          DialogueSound.class);
         dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "timings"),        DialogueTimings.class);
         dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "npc"),            DialogueNPC.class);
+        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "press_enter"),    DialoguePressEnter.class);
 
         dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "quest_state"),    DialogueQuestStateAction.class);
         dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "play_cutscene"),  DialoguePlayCutscene.class);

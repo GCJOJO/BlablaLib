@@ -45,6 +45,9 @@ public class DialogueMessage extends DialogueAction
     @Getter
     private final String dialogueLine;
 
+    private int lastCharIndex() { return richText.getStyledCharacters().size() - 1; }
+    private boolean isFullyDrawn() { return charIndex >= lastCharIndex(); }
+
     public DialogueMessage(ResourceLocation speakerId, String dialogueLine) {
         this.speakerId = speakerId;
         this.dialogueLine = dialogueLine;
@@ -56,15 +59,16 @@ public class DialogueMessage extends DialogueAction
         else
             this.speakerId = null;
 
-        this.dialogueLine = object.has("text") ? Component.translatable(object.get("text").getAsString()).getString() : "";
+        this.dialogueLine = object.has("text") ? object.get("text").getAsString() : "";
     }
 
     @Override
     public void setup(DialogueScreen screen) {
         super.setup(screen);
-        richText = DialogueGuiHelper.createRichText(screen, Component.literal(dialogueLine));
+        richText = DialogueGuiHelper.createRichText(screen, Component.translatable(dialogueLine));
 
         richText.setDrawnCharacters(0);
+        richText.setTextWidth(270);
 
         if(this.dialogueLine.isEmpty())
             screen.queueAdvanceDialogue();
@@ -80,7 +84,7 @@ public class DialogueMessage extends DialogueAction
         }
 
         if(++characterTimer < screen.getDialogueSpeed()) return;
-        if (charIndex >= dialogueLine.length()) return;
+        if (isFullyDrawn()) return;
 
         characterTimer = 0;
         charIndex++;
@@ -91,7 +95,7 @@ public class DialogueMessage extends DialogueAction
 
         char currentChar = richText.getLastDrawCharacter();
         if (currentChar == '.' || currentChar == '!' || currentChar == '?') {
-            pauseTimer = characterTimer * screen.getWaitMultiplier();
+            pauseTimer = screen.getDialogueSpeed() * screen.getWaitMultiplier();
         }
     }
 
@@ -114,7 +118,7 @@ public class DialogueMessage extends DialogueAction
 
             richText.draw(graphics, mouseX, mouseY, partialTick, Vec2.ZERO);
 
-            if (charIndex >= dialogueLine.length() && (tickCount % 20 < 10)) {
+            if (isFullyDrawn() && (tickCount % 20 < 10)) {
                 graphics.drawString(DialogueGuiHelper.getFont(), "▼", boxX + boxWidth - 15, boxY + boxHeight - 15, 0xFFFFFF, false);
             }
         }
@@ -124,10 +128,10 @@ public class DialogueMessage extends DialogueAction
 
     @Override
     public void mouseClicked(double mouseX, double mouseY, int button) {
-        if(charIndex >= dialogueLine.length())
+        if(isFullyDrawn())
             screen.queueAdvanceDialogue();
         else {
-            charIndex = dialogueLine.length();
+            charIndex = lastCharIndex();
             richText.setDrawnCharacters(charIndex);
         }
     }
@@ -137,10 +141,10 @@ public class DialogueMessage extends DialogueAction
         if (keyCode != 257 && keyCode != 32)
             return;
 
-        if(charIndex >= dialogueLine.length())
+        if(isFullyDrawn())
             screen.queueAdvanceDialogue();
         else {
-            charIndex = dialogueLine.length();
+            charIndex = lastCharIndex();
             richText.setDrawnCharacters(charIndex);
         }
     }
