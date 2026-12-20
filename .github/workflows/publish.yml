@@ -29,6 +29,16 @@ jobs:
       - name: Build
         run: gradle build
 
+      - name: Attach jars to the GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s extglob
+          gh release upload "${{ github.event.release.tag_name }}" \
+            fabric/build/libs/!(*-@(dev-shadow|sources|dev|javadoc)).jar \
+            neoforge/build/libs/!(*-@(dev-shadow|sources|dev|javadoc)).jar \
+            --clobber
+
       - name: Publish Fabric
         uses: Kir-Antipov/mc-publish@v3.3
         with:
@@ -71,13 +81,3 @@ jobs:
 
           dependencies: |
             architectury-api(required){modrinth:lhGA9TYQ}{curseforge:419699}
-
-      - name: Attach jars to the GitHub release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          shopt -s extglob
-          gh release upload "${{ github.event.release.tag_name }}" \
-            fabric/build/libs/!(*-@(dev-shadow|sources|dev|javadoc)).jar \
-            neoforge/build/libs/!(*-@(dev-shadow|sources|dev|javadoc)).jar \
-            --clobber
