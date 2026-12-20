@@ -12,7 +12,8 @@ import net.minecraft.resources.ResourceLocation;
 
 public class DialogueStartQuestAction extends DialogueAction {
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, DialogueStartQuestAction> QUEST_START_STREAM_CODEC = StreamCodec.unit(new DialogueStartQuestAction());
+    public static final StreamCodec<RegistryFriendlyByteBuf, DialogueStartQuestAction> QUEST_START_STREAM_CODEC =
+            StreamCodec.of((buffer, action) -> {}, buffer -> new DialogueStartQuestAction());
 
     private static final DialogueManager.DialogueActionType<DialogueStartQuestAction> TYPE = DialogueManager.registerActionType(
             ResourceLocation.fromNamespaceAndPath(BlablaLib.MOD_ID, "dialogue_start_quest"),

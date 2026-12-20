@@ -6,13 +6,13 @@ import io.github.gcjojo.blablalib.dialogues.DialogueAction;
 import io.github.gcjojo.blablalib.dialogues.DialogueManager;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 
 public class DialoguePressEnter extends DialogueAction {
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, DialoguePressEnter> PRESS_ENTER_STREAM_CODEC = StreamCodec.unit(new DialoguePressEnter());
+    public static final StreamCodec<RegistryFriendlyByteBuf, DialoguePressEnter> PRESS_ENTER_STREAM_CODEC =
+            StreamCodec.of((buffer, action) -> {}, buffer -> new DialoguePressEnter());
 
     private static final DialogueManager.DialogueActionType<DialoguePressEnter> TYPE = DialogueManager.registerActionType(
             ResourceLocation.fromNamespaceAndPath(BlablaLib.MOD_ID, "press_enter"),

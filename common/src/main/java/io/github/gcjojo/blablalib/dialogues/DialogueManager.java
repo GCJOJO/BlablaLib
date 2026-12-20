@@ -87,7 +87,7 @@ public class DialogueManager {
         DialogueManager.getPlayerStatus(player).ifPresent(status -> {
 
             List<DialogueAction> actions = status.getCurrentDialogue().getDialogueActions();
-            for(int i = status.getLastCompletedIndex(); i <= newActionIndex; i++) {
+            for(int i = status.getLastCompletedIndex() + 1; i <= newActionIndex; i++) {
                 status.setLastCompletedIndex(i);
                 actions.get(i).actionCompleted(player);
             }
@@ -144,6 +144,7 @@ public class DialogueManager {
 
     public static boolean registerCustomAction(ResourceLocation name, Class<? extends DialogueAction> action) {
         if(dialogueActionClasses.containsKey(name)) return false;
+        loadActionType(action);
         var put = dialogueActionClasses.put(name, action);
         return put != null;
     }
