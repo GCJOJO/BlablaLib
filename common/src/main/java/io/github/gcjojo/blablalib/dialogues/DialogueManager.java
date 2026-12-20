@@ -122,6 +122,18 @@ public class DialogueManager {
 
         dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "quest_state"),    DialogueQuestStateAction.class);
         dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "play_cutscene"),  DialoguePlayCutscene.class);
+
+        dialogueActionClasses.values().forEach(DialogueManager::loadActionType);
+        loadActionType(DialogueStartQuestAction.class);
+        loadActionType(DialogueUnknownAction.class);
+    }
+
+    private static void loadActionType(Class<? extends DialogueAction> actionClass) {
+        try {
+            Class.forName(actionClass.getName(), true, actionClass.getClassLoader());
+        } catch (ClassNotFoundException exception) {
+            throw new IllegalStateException(exception);
+        }
     }
 
     public static Class<? extends DialogueAction> getActionClass(ResourceLocation action) {

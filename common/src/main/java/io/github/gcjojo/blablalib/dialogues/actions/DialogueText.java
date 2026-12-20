@@ -4,14 +4,13 @@ import com.google.gson.JsonObject;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.gcjojo.blablalib.BlablaLib;
+import io.github.gcjojo.blablalib.client.gui.DialogueGuiHelper;
 import io.github.gcjojo.blablalib.dialogues.DialogueAction;
 import io.github.gcjojo.blablalib.dialogues.DialogueManager;
 import io.github.gcjojo.liblib.math.Color;
 import io.github.gcjojo.liblib.network.LibLibNetwork;
 import io.github.gcjojo.liblib.utils.MathUtils;
 import lombok.Getter;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -122,7 +121,6 @@ public class DialogueText extends DialogueAction {
     }
 
     private DisplayState state;
-    private static final Font font = Minecraft.getInstance().font;
 
     private int alpha = 0;
     private float currentTime = 0.0f;
@@ -175,15 +173,15 @@ public class DialogueText extends DialogueAction {
             switch(this.alignment)
             {
                 case LEFT       -> xPos = (int)(screen.width * (this.transforms.position.x * 0.01f));
-                case RIGHT      -> xPos = (int)(screen.width * (this.transforms.position.x * 0.01f) - (font.width(textComponent) * this.transforms.scale));
-                default         -> xPos = (int)(screen.width * (this.transforms.position.x * 0.01f) - (font.width(textComponent) * this.transforms.scale * 0.5f));    // CENTER ALIGNMENT
+                case RIGHT      -> xPos = (int)(screen.width * (this.transforms.position.x * 0.01f) - (DialogueGuiHelper.getFont().width(textComponent) * this.transforms.scale));
+                default         -> xPos = (int)(screen.width * (this.transforms.position.x * 0.01f) - (DialogueGuiHelper.getFont().width(textComponent) * this.transforms.scale * 0.5f));    // CENTER ALIGNMENT
             }
 
             int yPos = (int)(screen.height * (this.transforms.position.y * 0.01f));
 
             pose.translate(xPos, yPos, 1.0f);
             pose.scale(this.transforms.scale, this.transforms.scale, 1.0f);
-            graphics.drawString(font, textComponent, 0, 0, color.getColorInt());
+            graphics.drawString(DialogueGuiHelper.getFont(), textComponent, 0, 0, color.getColorInt());
         }
         pose.popPose();
 

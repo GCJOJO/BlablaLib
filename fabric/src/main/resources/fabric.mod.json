@@ -16,10 +16,10 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "io.github.gcjojo.blablalib.fabric.ModEntryFabric"
+      "io.github.gcjojo.blablalib.fabric.BlablaLibFabric"
     ],
     "client": [
-      "io.github.gcjojo.blablalib.fabric.client.ModEntryFabricClient"
+      "io.github.gcjojo.blablalib.fabric.client.BlablaLibFabricClient"
     ]
   },
   "mixins": [

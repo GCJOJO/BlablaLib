@@ -4,12 +4,10 @@ import dev.architectury.event.EventResult;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.platform.Platform;
 import io.github.gcjojo.blablalib.BlablaLib;
-import io.github.gcjojo.blablalib.client.gui.DialogueScreen;
 import io.github.gcjojo.blablalib.dialogues.DialogueManager;
 import io.github.gcjojo.blablalib.events.BlablalibEvents;
 import io.github.gcjojo.blablalib.network.payloads.*;
 import net.fabricmc.api.EnvType;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -67,32 +65,5 @@ public class BlablaLibNetwork {
         NetworkManager.registerS2CPayloadType(DialogueActionsPayload.TYPE, DialogueActionsPayload.STREAM_CODEC);
         NetworkManager.registerS2CPayloadType(DialogueSpeakersPayload.TYPE, DialogueSpeakersPayload.STREAM_CODEC);
         NetworkManager.registerS2CPayloadType(NPCVisualStatePayload.TYPE, NPCVisualStatePayload.STREAM_CODEC);
-    }
-
-    public static void registerClientPackets() {
-        NetworkManager.registerReceiver(NetworkManager.Side.S2C, OpenDialoguePayload.TYPE, OpenDialoguePayload.STREAM_CODEC, (payload, context) -> {
-            if (payload.dialogueId() != null)
-                context.queue(() -> Minecraft.getInstance().setScreen(new DialogueScreen(payload.dialogueId())));
-        });
-
-        NetworkManager.registerReceiver(NetworkManager.Side.S2C, DialogueActionsPayload.TYPE, DialogueActionsPayload.STREAM_CODEC, (payload, context) -> {
-            context.queue(() -> {
-                if(!(Minecraft.getInstance().screen instanceof DialogueScreen dialogueScreen)) return;
-                dialogueScreen.receiveActions(payload.actions());
-            });
-        });
-
-        NetworkManager.registerReceiver(NetworkManager.Side.S2C, DialogueSpeakersPayload.TYPE, DialogueSpeakersPayload.STREAM_CODEC, (payload, context) -> {
-            context.queue(() -> {
-                if(!(Minecraft.getInstance().screen instanceof DialogueScreen dialogueScreen)) return;
-                dialogueScreen.receiveSpeakers(payload.speakers());
-            });
-        });
-
-        NetworkManager.registerReceiver(NetworkManager.Side.S2C, NPCVisualStatePayload.TYPE, NPCVisualStatePayload.STREAM_CODEC, (payload, context) -> {
-            context.queue(() ->
-                BlablaLib.dirtyNpcClientStates.put(payload.entityId(), payload.newVisualState())
-            );
-        });
     }
 }

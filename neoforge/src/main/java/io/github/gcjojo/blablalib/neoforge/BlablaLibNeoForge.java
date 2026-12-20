@@ -1,6 +1,7 @@
 package io.github.gcjojo.blablalib.neoforge;
 
 import io.github.gcjojo.blablalib.BlablaLib;
+import io.github.gcjojo.blablalib.BlablaLibClient;
 import io.github.gcjojo.blablalib.client.ClientModEvents;
 import io.github.gcjojo.blablalib.client.NPCRenderer;
 import io.github.gcjojo.blablalib.client.NpcModelReloadListener;
@@ -20,14 +21,12 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 @Mod(BlablaLib.MOD_ID)
-public final class ModEntryNeoForge {
-    public ModEntryNeoForge(ModContainer container) {
+public final class BlablaLibNeoForge {
+    public BlablaLibNeoForge(ModContainer container) {
         // Run our common setup.
         BlablaLib.init();
 
         container.registerConfig(ModConfig.Type.COMMON, BlablaLibNeoForgeConfig.CONFIG_SPEC);
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-
         NeoForge.EVENT_BUS.register(new EventHandler());
     }
 
@@ -39,13 +38,14 @@ public final class ModEntryNeoForge {
     }
 
     @Mod(value = BlablaLib.MOD_ID, dist = Dist.CLIENT)
-    public static class ClientModEntryForge {
-        public ClientModEntryForge(IEventBus modEventBus) {
-            BlablaLib.initClient();
+    public static class BlablaLibClientNeoForge {
+        public BlablaLibClientNeoForge(IEventBus modEventBus, ModContainer container) {
+            BlablaLibClient.initClient();
             ClientModEvents.registerClientModEvents();
+            container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
-            modEventBus.addListener(ClientModEntryForge::registerRenderers);
-            modEventBus.addListener(ClientModEntryForge::registerReloadListeners);
+            modEventBus.addListener(BlablaLibClientNeoForge::registerRenderers);
+            modEventBus.addListener(BlablaLibClientNeoForge::registerReloadListeners);
         }
 
         private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

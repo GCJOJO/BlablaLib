@@ -2,16 +2,14 @@ package io.github.gcjojo.blablalib.dialogues.actions;
 
 import com.google.gson.JsonObject;
 import io.github.gcjojo.blablalib.BlablaLib;
+import io.github.gcjojo.blablalib.client.gui.DialogueGuiHelper;
 import io.github.gcjojo.blablalib.client.gui.DialogueScreen;
 import io.github.gcjojo.blablalib.dialogues.DialogueAction;
 import io.github.gcjojo.blablalib.dialogues.DialogueManager;
 import io.github.gcjojo.blablalib.dialogues.DialogueSpeaker;
 import io.github.gcjojo.liblib.client.gui.elements.GuiRichText;
 import lombok.Getter;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -26,7 +24,6 @@ import java.util.Random;
 
 public class DialogueMessage extends DialogueAction
 {
-    private static final Font font = Minecraft.getInstance().font;
     public static final StreamCodec<RegistryFriendlyByteBuf, DialogueMessage> MESSAGE_STREAM_CODEC = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC, DialogueMessage::getSpeakerId,
             ByteBufCodecs.STRING_UTF8, DialogueMessage::getDialogueLine,
@@ -65,7 +62,7 @@ public class DialogueMessage extends DialogueAction
     @Override
     public void setup(DialogueScreen screen) {
         super.setup(screen);
-        richText = new GuiRichText(screen, Component.literal(dialogueLine));
+        richText = DialogueGuiHelper.createRichText(screen, Component.literal(dialogueLine));
 
         richText.setDrawnCharacters(0);
 
@@ -90,7 +87,7 @@ public class DialogueMessage extends DialogueAction
         richText.setDrawnCharacters(charIndex);
         List<SoundEvent> sounds = screen.getDialogueSpeaker(speakerId).getSounds();
         if(!sounds.isEmpty())
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sounds.get(random.nextInt(sounds.size())), 1.0F));
+            DialogueGuiHelper.playSound(sounds.get(random.nextInt(sounds.size())));
 
         char currentChar = richText.getLastDrawCharacter();
         if (currentChar == '.' || currentChar == '!' || currentChar == '?') {
@@ -109,7 +106,7 @@ public class DialogueMessage extends DialogueAction
 
         graphics.fill(boxX, boxY, boxX + boxWidth, boxY + boxHeight, 0x80000000);
         String speakerTranslated = Component.translatable(speaker.getName()).getString();
-        graphics.drawString(font, speakerTranslated, boxX + 10, boxY + 5, speaker.getColor().getColorInt(), false);
+        graphics.drawString(DialogueGuiHelper.getFont(), speakerTranslated, boxX + 10, boxY + 5, speaker.getColor().getColorInt(), false);
 
         if (dialogueLine != null) {
             richText.setWidth(boxWidth - 30);
@@ -118,7 +115,7 @@ public class DialogueMessage extends DialogueAction
             richText.draw(graphics, mouseX, mouseY, partialTick, Vec2.ZERO);
 
             if (charIndex >= dialogueLine.length() && (tickCount % 20 < 10)) {
-                graphics.drawString(font, "▼", boxX + boxWidth - 15, boxY + boxHeight - 15, 0xFFFFFF, false);
+                graphics.drawString(DialogueGuiHelper.getFont(), "▼", boxX + boxWidth - 15, boxY + boxHeight - 15, 0xFFFFFF, false);
             }
         }
     }

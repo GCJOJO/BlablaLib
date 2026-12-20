@@ -4,17 +4,15 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.architectury.networking.NetworkManager;
 import io.github.gcjojo.blablalib.BlablaLib;
+import io.github.gcjojo.blablalib.client.gui.DialogueGuiHelper;
 import io.github.gcjojo.blablalib.client.gui.DialogueScreen;
 import io.github.gcjojo.blablalib.dialogues.DialogueAction;
 import io.github.gcjojo.blablalib.dialogues.DialogueManager;
 import io.github.gcjojo.blablalib.network.payloads.DialogueChoicePayload;
 import io.github.gcjojo.liblib.client.gui.elements.GuiBoxContainer;
-import io.github.gcjojo.liblib.client.gui.elements.GuiButton;
-import io.github.gcjojo.liblib.client.gui.elements.GuiScrollbarContainer;
 import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -35,8 +33,6 @@ public class DialogueChoice extends DialogueAction {
 
     @Getter
     private final List<Option> options;
-
-    private final List<GuiButton> buttons = new ArrayList<>();
     private GuiBoxContainer buttonContainer;
 
     /*public DialogueChoice(String choice1, ResourceLocation nextSet1, ResourceLocation saveSet1, String action1,
@@ -105,21 +101,8 @@ public class DialogueChoice extends DialogueAction {
         float xPos = (screen.width * 0.5f) - (buttonWidth * 0.5f);
         float yPos = (screen.height * 0.5f) - (buttonHeight * options.size());
 
-        buttonContainer = new GuiScrollbarContainer(screen, buttonWidth + 2, (buttonHeight + 8) * options.size(), GuiBoxContainer.BoxDirection.Vertical);
-        buttonContainer.setChildrenMargin(8);
+        buttonContainer = DialogueGuiHelper.createChoiceButtons(screen, options, buttonWidth, buttonHeight, this::handleButtonClick);
         buttonContainer.setPosition(new Vec2(xPos, yPos));
-        buttons.clear();
-
-        int buttonIndex = 0;
-        for(Option option : options) {
-            GuiButton newButton = new GuiButton(screen, Component.translatable(option.name()), () -> handleButtonClick(option));
-            newButton.setWidth(buttonWidth);
-            newButton.setHeight(buttonHeight);
-            newButton.setDrawOffset(new Vec2(newButton.getWidth() * 0.5f,  buttonIndex * (newButton.getHeight() + 4) + newButton.getHeight() * 0.5f));
-            buttonContainer.addChild(newButton);
-
-            buttonIndex++;
-        }
     }
 
     public void handleButtonClick(Option option) {

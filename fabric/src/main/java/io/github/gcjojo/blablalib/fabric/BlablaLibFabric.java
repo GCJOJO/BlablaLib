@@ -5,7 +5,7 @@ import io.github.gcjojo.blablalib.BlablaLib;
 import io.github.gcjojo.blablalib.commands.DialogueCommand;
 import net.fabricmc.api.ModInitializer;
 
-public final class ModEntryFabric implements ModInitializer {
+public final class BlablaLibFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         // This code runs as soon as Minecraft is in a mod-load-ready state.
