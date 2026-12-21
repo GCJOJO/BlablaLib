@@ -49,7 +49,7 @@ jobs:
 
           files: fabric/build/libs/!(*-@(dev-shadow|sources|dev|javadoc)).jar
 
-          name: LibLib Fabric ${{ github.event.release.tag_name }}
+          name: BlablaLib Fabric ${{ github.event.release.tag_name }}
           version-type: release
           changelog: ${{ github.event.release.body }}
 
@@ -60,6 +60,7 @@ jobs:
           dependencies: |
             fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
             architectury-api(required){modrinth:lhGA9TYQ}{curseforge:419699}
+            liblib(required){modrinth:4jMHdHCF}{curseforge:1774316}
 
       - name: Publish NeoForge
         uses: Kir-Antipov/mc-publish@v3.3
@@ -71,7 +72,7 @@ jobs:
 
           files: neoforge/build/libs/!(*-@(dev-shadow|sources|dev|javadoc)).jar
 
-          name: LibLib NeoForge ${{ github.event.release.tag_name }}
+          name: BlablaLib NeoForge ${{ github.event.release.tag_name }}
           version-type: release
           changelog: ${{ github.event.release.body }}
 
@@ -81,3 +82,4 @@ jobs:
 
           dependencies: |
             architectury-api(required){modrinth:lhGA9TYQ}{curseforge:419699}
+            liblib(required){modrinth:4jMHdHCF}{curseforge:1774316}
