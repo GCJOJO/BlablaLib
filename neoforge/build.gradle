@@ -52,9 +52,12 @@ dependencies {
 }
 
 processResources {
+    def (major, minor) = liblib_version.tokenize('-')[0].tokenize('.')*.toInteger()
+
     def props = [
             version:        project.version,
-            liblib_version: liblib_version
+            liblib_version: liblib_version,
+            liblib_version_max: "${major}.${minor + 1}.0".toString()
     ]
 
     inputs.properties props

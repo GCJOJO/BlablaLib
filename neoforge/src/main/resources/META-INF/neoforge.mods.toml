@@ -37,7 +37,7 @@ side = "BOTH"
 [[dependencies.blablalib]]
 modId = "liblib"
 type = "required"
-versionRange = "[${liblib_version},0.3.0)"
+versionRange = "[${liblib_version},${liblib_version_max})"
 ordering = "AFTER"
 side = "BOTH"
 
