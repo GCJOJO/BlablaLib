@@ -38,6 +38,11 @@ public final class BlablaLib {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final Map<UUID, Map<Integer, UUID>> playerNPCs = new HashMap<>();
 
+    // Stolen from NeoForge
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    }
+
     public static void init() {
         BlablaLibNetwork.registerPackets();
 

@@ -103,25 +103,25 @@ public class DialogueManager {
     private static final Map<String, Map<ResourceLocation, ActionOverload<?>>> dialogueActionOverloads = new HashMap<>();
 
     public static void registerDefaultActions(){
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "clear"),          DialogueClear.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "wait"),           DialogueWait.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "choice"),         DialogueChoice.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "change_set"),     DialogueNext.class);               // Backwards compatibility
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "next_dialogue"),  DialogueNext.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "fade"),           DialogueFading.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "message"),        DialogueMessage.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "image"),          DialogueImage.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "credit"),         DialogueText.class);               // Backwards compatibility
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "text"),           DialogueText.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "image_move"),     DialogueMoveImage.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "command"),        DialogueExecuteCommand.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "sound"),          DialogueSound.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "timings"),        DialogueTimings.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "npc"),            DialogueNPC.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "press_enter"),    DialoguePressEnter.class);
+        dialogueActionClasses.put(BlablaLib.id("clear"),          DialogueClear.class);
+        dialogueActionClasses.put(BlablaLib.id("wait"),           DialogueWait.class);
+        dialogueActionClasses.put(BlablaLib.id("choice"),         DialogueChoice.class);
+        dialogueActionClasses.put(BlablaLib.id("change_set"),     DialogueNext.class);               // Backwards compatibility
+        dialogueActionClasses.put(BlablaLib.id("next_dialogue"),  DialogueNext.class);
+        dialogueActionClasses.put(BlablaLib.id("fade"),           DialogueFading.class);
+        dialogueActionClasses.put(BlablaLib.id("message"),        DialogueMessage.class);
+        dialogueActionClasses.put(BlablaLib.id("image"),          DialogueImage.class);
+        dialogueActionClasses.put(BlablaLib.id("credit"),         DialogueText.class);               // Backwards compatibility
+        dialogueActionClasses.put(BlablaLib.id("text"),           DialogueText.class);
+        dialogueActionClasses.put(BlablaLib.id("image_move"),     DialogueMoveImage.class);
+        dialogueActionClasses.put(BlablaLib.id("command"),        DialogueExecuteCommand.class);
+        dialogueActionClasses.put(BlablaLib.id("sound"),          DialogueSound.class);
+        dialogueActionClasses.put(BlablaLib.id("timings"),        DialogueTimings.class);
+        dialogueActionClasses.put(BlablaLib.id("npc"),            DialogueNPC.class);
+        dialogueActionClasses.put(BlablaLib.id("press_enter"),    DialoguePressEnter.class);
 
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "quest_state"),    DialogueQuestStateAction.class);
-        dialogueActionClasses.put(ResourceLocation.tryBuild(BlablaLib.MOD_ID, "play_cutscene"),  DialoguePlayCutscene.class);
+        dialogueActionClasses.put(BlablaLib.id("quest_state"),    DialogueQuestStateAction.class);
+        dialogueActionClasses.put(BlablaLib.id("play_cutscene"),  DialoguePlayCutscene.class);
 
         dialogueActionClasses.values().forEach(DialogueManager::loadActionType);
         loadActionType(DialogueStartQuestAction.class);
