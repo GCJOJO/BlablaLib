@@ -22,7 +22,8 @@ public class DialoguePlayCutscene extends DialogueAction {
     @Getter
     private boolean waitingForEnd;
 
-    private CutsceneLibAPI.CutsceneCompleted callback;
+    private CutsceneLibAPI.LocalCutsceneCompleted callback;
+    private boolean cutsceneFinished = false;
 
     public static final StreamCodec<RegistryFriendlyByteBuf, DialoguePlayCutscene> PLAY_CUTSCENE_STREAM_CODEC = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC, DialoguePlayCutscene::getCutsceneId,
@@ -61,19 +62,21 @@ public class DialoguePlayCutscene extends DialogueAction {
 
         callback = this::onCutsceneCompleted;
 
-        CutsceneLibAPI.CUTSCENE_COMPLETED.register(callback);
+        CutsceneLibAPI.LOCAL_CUTSCENE_COMPLETED.register(callback);
     }
 
     public void onCutsceneCompleted(ResourceLocation cutsceneId) {
         if(!cutsceneId.equals(getCutsceneId())) return;
-
-        CutsceneLibAPI.CUTSCENE_COMPLETED.unregister(callback);
-        screen.queueAdvanceDialogue();
+        cutsceneFinished = true;
     }
 
     @Override
     public void step() {
+        if(!cutsceneFinished) return;
 
+        cutsceneFinished = false;
+        CutsceneLibAPI.LOCAL_CUTSCENE_COMPLETED.unregister(callback);
+        screen.queueAdvanceDialogue();
     }
 
     @Override
